@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Holiday Dashboard</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            darkBg: '#090d16',
+                            darkEnd: '#0f172a',
+                            cyberBlue: '#3b82f6',
+                            neonRed: '#ef4444',
+                            emerald: '#10b981',
+                            amber: '#f59e0b',
+                            purple: '#a855f7',
+                            indigo: '#6366f1',
+                            slate: '#64748b',
+                            teal: '#0d9488'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.08), transparent 40%),
+                        radial-gradient(circle at 90% 90%, rgba(13, 148, 136, 0.06), transparent 40%),
+                        #070a13;
+            background-attachment: fixed;
+        }
+        
+        /* Premium Glassmorphism */
+        .glass-card {
+            background: rgba(13, 20, 35, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card-hover {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-3px);
+            border-color: rgba(59, 130, 246, 0.2);
+            box-shadow: 0 12px 30px -10px rgba(59, 130, 246, 0.2);
+            background: rgba(17, 26, 46, 0.75);
+        }
+
+        /* SVG Circular Progress */
+        #radial-progress-bar {
+            transition: stroke-dashoffset 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Animated Custom Checkbox */
+        .custom-checkbox {
+            position: relative;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            background: rgba(10, 15, 28, 0.8);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .custom-checkbox::after {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: #10b981;
+            font-size: 12px;
+            opacity: 0;
+            transform: scale(0.6);
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+        }
+
+        .checkbox-checked {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .checkbox-checked::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.2);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(59, 130, 246, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-200 flex flex-col justify-between selection:bg-blue-600 selection:text-white pb-6">
+
+    <!-- Minimal & Clean Header -->
+    <header class="w-full max-w-7xl mx-auto px-6 pt-10 pb-6">
+        <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-6 border-b border-slate-800/40 pb-8">
+            <div class="text-center md:text-right space-y-1">
+                <!-- Premium Minimal Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider text-blue-400 bg-blue-500/5 border border-blue-500/10 mb-3 uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
+                    PERSONAL PRODUCTIVITY SYSTEM
+                </div>
+                <h1 class="text-3xl md:text-4xl font-black text-white tracking-tight">
+                    Mohammed Holiday Dashboard
+                </h1>
+                <p class="text-slate-400 text-sm font-medium">
+                    التخطيط الذكي <span class="text-slate-600 px-1">•</span> متابعة الإنجازات <span class="text-slate-600 px-1">•</span> إدارة الوجهات
+                </p>
+            </div>
+            
+            <!-- Quick Action: Reset Button -->
+            <button onclick="resetDailyTasks()" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-slate-300 bg-slate-900/40 hover:bg-red-500/10 border border-slate-800 hover:border-red-500/20 hover:text-red-400 transition-all duration-300">
+                <i class="fa-solid fa-rotate-left"></i>
+                إعادة تعيين اليوم
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="w-full max-w-7xl mx-auto px-6 py-4 flex-1">
+        
+        <!-- Dashboard Overview: Progress & Stats Cards -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+            
+            <!-- Circle Progress Card (1/3 Width) -->
+            <div class="glass-card rounded-3xl p-6 flex items-center gap-6 relative overflow-hidden col-span-1 border border-slate-800/60">
+                <!-- SVG Circle Progress -->
+                <div class="relative flex items-center justify-center w-28 h-28 shrink-0">
+                    <svg class="w-full h-full transform -rotate-90">
+                        <circle cx="56" cy="56" r="48" stroke="currentColor" stroke-width="6" class="text-slate-800/60" fill="transparent" />
+                        <circle cx="56" cy="56" r="48" stroke="currentColor" stroke-width="6" class="text-blue-500" fill="transparent" 
+                            stroke-dasharray="301.6" stroke-dashoffset="301.6" id="radial-progress-bar" stroke-linecap="round"/>
+                    </svg>
+                    <!-- Percentage text -->
+                    <div class="absolute flex flex-col items-center">
+                        <span class="text-xl font-black text-white" id="progress-percentage">0%</span>
+                        <span class="text-[8px] text-slate-500 font-bold tracking-wider uppercase mt-0.5">مكتمل</span>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <span class="text-[10px] text-slate-400 font-bold tracking-wider uppercase block">حالة اليوم</span>
+                    <h3 id="motivational-badge" class="text-base font-extrabold text-blue-400">
+                        🚀 جاهز للانطلاق
+                    </h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        استمر بالتقدم لتحقيق أهدافك اليومية وبناء نظام متزن وناجح.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Mini Glass Statistics (2/3 Width) -->
+            <div class="glass-card rounded-3xl p-6 lg:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-4 items-center justify-between border border-slate-800/60">
+                <div class="text-center sm:text-right px-4 py-2 sm:border-l sm:border-slate-800/50">
+                    <span class="text-slate-400 text-xs font-bold block mb-1">المهام المكتملة</span>
+                    <span class="text-3xl font-black text-emerald-400" id="stat-completed-tasks">0</span>
+                    <span class="text-[10px] text-slate-500 block" id="stat-total-tasks-subtitle">من أصل 11</span>
+                </div>
+                <div class="text-center sm:text-right px-4 py-2 sm:border-l sm:border-slate-800/50">
+                    <span class="text-slate-400 text-xs font-bold block mb-1">المهام المتبقية</span>
+                    <span class="text-3xl font-black text-blue-400" id="stat-remaining-tasks">11</span>
+                    <span class="text-[10px] text-slate-500 block">مهام جارية</span>
+                </div>
+                <div class="text-center sm:text-right px-4 py-2 sm:border-l sm:border-slate-800/50">
+                    <span class="text-slate-400 text-xs font-bold block mb-1">وجهات زرتها</span>
+                    <span class="text-3xl font-black text-amber-400" id="stat-visited-places">0</span>
+                    <span class="text-[10px] text-slate-500 block">أماكن تمت زيارتها</span>
+                </div>
+                <div class="text-center sm:text-right px-4 py-2">
+                    <span class="text-slate-400 text-xs font-bold block mb-1">إجمالي الوجهات</span>
+                    <span class="text-3xl font-black text-purple-400" id="stat-total-places">4</span>
+                    <span class="text-[10px] text-slate-500 block">وجهات مستهدفة</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Responsive Grid Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Side: Clean Timeline Cards (2/3 width) -->
+            <div class="lg:col-span-2 space-y-4">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                        <span>✨ خطة اليوم الذكية</span>
+                    </h2>
+                    <span class="text-[11px] text-slate-500 bg-slate-900/50 px-3 py-1 rounded-full border border-slate-800">تتبع زمني</span>
+                </div>
+
+                <!-- Timeline Cards Container -->
+                <div class="space-y-3" id="timeline-container">
+                    <!-- Tasks injected by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Right Side: Sidebar Widgets (1/3 width) -->
+            <div class="space-y-6">
+                
+                <!-- Destination Tracker Widget -->
+                <div class="glass-card rounded-3xl p-6 border border-slate-800/60">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-map-location-dot text-blue-400 text-base"></i>
+                            <span>📍 متتبع الوجهات</span>
+                        </h2>
+                        <span id="places-badge" class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">استكشاف</span>
+                    </div>
+
+                    <!-- Dynamic Places List -->
+                    <div class="space-y-2.5 max-h-[290px] overflow-y-auto pr-1 custom-scrollbar mb-4" id="places-container">
+                        <!-- Places injected by JavaScript -->
+                    </div>
+
+                    <!-- Add New Place Form -->
+                    <form onsubmit="handleAddNewPlace(event)" class="flex gap-2 pt-2 border-t border-slate-800/40">
+                        <input type="text" id="new-place-input" placeholder="إضافة وجهة جديدة..." required
+                            class="bg-slate-900/40 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500/50 flex-1 transition-all placeholder:text-slate-600">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 transform active:scale-95 shadow-lg shrink-0">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Motivation Panel -->
+                <div class="glass-card rounded-3xl p-6 border border-slate-800/60 bg-gradient-to-br from-slate-900/40 via-slate-900/60 to-indigo-950/10 relative overflow-hidden">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-bolt text-amber-400 animate-pulse text-sm"></i>
+                        <h3 class="text-base font-bold text-white">⚡ لوحة التحفيز</h3>
+                    </div>
+                    <p id="motivational-quote" class="text-xs text-slate-300 leading-relaxed font-medium min-h-[50px] transition-all duration-300">
+                        <!-- Quote loaded dynamically -->
+                    </p>
+                    <div class="flex justify-end mt-3">
+                        <button onclick="loadNextQuote()" class="text-[10px] text-blue-400 hover:text-blue-300 transition-colors flex items-center gap-1">
+                            <span>الحكمة التالية</span>
+                            <i class="fa-solid fa-arrow-left-long"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Activity Tags Panel -->
+                <div class="glass-card rounded-3xl p-6 border border-slate-800/60">
+                    <h3 class="text-sm font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-tags text-slate-400 text-xs"></i>
+                        <span>🏷️ تصنيفات الأنشطة</span>
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">🕌 العبادة</span>
+                        <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-blue-500/10 border border-blue-500/20 text-blue-400">💻 البرمجة</span>
+                        <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-red-500/10 border border-red-500/20 text-red-400">🎮 الجيمنج</span>
+                        <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">⚽ الرياضة</span>
+                        <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-purple-500/10 border border-purple-500/20 text-purple-400">👥 العائلة</span>
+                        <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-500/10 border border-amber-500/20 text-amber-400">🎨 الإبداع</span>
+                        <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">🌙 الروتين</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-7xl mx-auto px-6 mt-12 pt-6 border-t border-slate-900 text-center">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+            <span class="font-bold text-slate-500">Mohammed Holiday Dashboard</span>
+            <span>صُمم بأسلوب Dark Tech وGlassmorphism</span>
+            <span>© 2026 All Rights Reserved</span>
+        </div>
+    </footer>
+
+    <!-- App Logic Script -->
+    <script>
+        // Tasks definition with "قراءة القرآن الكريم" integrated
+        const defaultTasks = [
+            {
+                id: 1,
+                time: "09:00 AM – 09:30 AM",
+                icon: "fa-sun",
+                title: "الاستيقاظ وبداية اليوم",
+                desc: "الاستيقاظ بنشاط، غسل الوجه، وترتيب السرير والمكان لبدء يوم مثالي بروح عالية.",
+                duration: "30 دقيقة",
+                category: "روتين صباحي",
+                color: "indigo",
+                done: false
+            },
+            {
+                id: 2,
+                time: "09:30 AM – 10:00 AM",
+                icon: "fa-book-quran",
+                title: "قراءة القرآن الكريم وتدبر آياته",
+                desc: "تخصيص وقت صباحي هادئ لتدبر كلام الله وبداية اليوم ببركة ونفحات إيمانية.",
+                duration: "30 دقيقة",
+                category: "العبادة",
+                color: "teal",
+                done: false
+            },
+            {
+                id: 3,
+                time: "10:00 AM – 11:00 AM",
+                icon: "fa-egg",
+                title: "الإفطار والجلسة الصباحية",
+                desc: "تناول وجبة فطور مغذية مع الأهل لمد جسمك ودماغك بالطاقة لبقية اليوم.",
+                duration: "ساعة واحدة",
+                category: "العائلة",
+                color: "purple",
+                done: false
+            },
+            {
+                id: 4,
+                time: "11:00 AM – 01:30 PM",
+                icon: "fa-laptop-code",
+                title: "المعسكر البرمجي والتطوير",
+                desc: "وقت التركيز العالي (ساعتان ونصف). العمل على مشروع Zero Track أو تعلم مهارات جديدة بالأمن السيبراني.",
+                duration: "ساعتان ونصف",
+                category: "البرمجة",
+                color: "cyber-blue",
+                done: false
+            },
+            {
+                id: 5,
+                time: "01:30 PM – 02:30 PM",
+                icon: "fa-bowl-food",
+                title: "صلاة الظهر والغداء العائلي",
+                desc: "أداء صلاة الظهر والجلوس مع العائلة الكريمة على مائدة الغداء.",
+                duration: "ساعة واحدة",
+                category: "العائلة",
+                color: "purple",
+                done: false
+            },
+            {
+                id: 6,
+                time: "02:30 PM – 05:00 PM",
+                icon: "fa-gamepad",
+                title: "وقت الجيمنج والترفيه",
+                desc: "Minecraft وFortnite وغيرها من الألعاب المفضلة مع الأصدقاء.",
+                duration: "ساعتان ونصف",
+                category: "الجيمنج",
+                color: "neon-red",
+                done: false
+            },
+            {
+                id: 7,
+                time: "05:00 PM – 06:30 PM",
+                icon: "fa-futbol",
+                title: "الخروج للعب والنشاط الرياضي",
+                desc: "اللعب في الهواء الطلق، الجري أو التمارين البدنية النشطة لتنشيط الدورة الدموية.",
+                duration: "ساعة ونصف",
+                category: "الرياضة",
+                color: "emerald",
+                done: false
+            },
+            {
+                id: 8,
+                time: "06:30 PM – 08:30 PM",
+                icon: "fa-palette",
+                title: "عالم الأنمي والإبداع",
+                desc: "العمل على مشروع Void Protocol ورسم الشخصيات أو مشاهدة أنمي ملهم.",
+                duration: "ساعتان",
+                category: "الإبداع",
+                color: "amber",
+                done: false
+            },
+            {
+                id: 9,
+                time: "08:30 PM – 09:30 PM",
+                icon: "fa-mug-hot",
+                title: "صلاة العشاء والجلسة العائلية",
+                desc: "أداء صلاة العشاء، ثم قضاء وقت عائلي مميز ومريح للحديث والترابط.",
+                duration: "ساعة واحدة",
+                category: "العائلة",
+                color: "purple",
+                done: false
+            },
+            {
+                id: 10,
+                time: "09:30 PM – 10:00 PM",
+                icon: "fa-moon",
+                title: "الاستعداد للنوم الهادئ",
+                desc: "إيقاف جميع الشاشات الرقمية والبدء بالاسترخاء لتهيئة جسمك للنوم السريع المريح.",
+                duration: "30 دقيقة",
+                category: "روتين مسائي",
+                color: "indigo",
+                done: false
+            },
+            {
+                id: 11,
+                time: "10:00 PM – 09:00 AM",
+                icon: "fa-bed",
+                title: "النوم العميق والصحي",
+                desc: "11 ساعة كاملة من النوم المتواصل لتجديد الطاقة، والنمو الصحي والبدني السليم.",
+                duration: "11 ساعة",
+                category: "النوم",
+                color: "slate",
+                done: false
+            }
+        ];
+
+        // Default static places
+        const defaultPlaces = [
+            { name: "مول عمان", visited: false },
+            { name: "مول مسقط", visited: false },
+            { name: "Gamer Zone", visited: false },
+            { name: "Extra", visited: false }
+        ];
+
+        // Dynamic Motivation Quotes
+        const quotes = [
+            "البرمجة ليست مجرد كتابة أكواد، بل هي بناء نظام يومي يقودك نحو القمة.",
+            "كل يوم منظم هو خطوة جديدة نحو النجاح والتميز.",
+            "الإنجازات الصغيرة اليومية تصنع نتائج عظيمة بمرور الوقت.",
+            "استثمر وقتك اليوم بذكاء ليشكرك مستقبلك اللامع غداً.",
+            "التوازن بين التعلم والترفيه والرياضة يخلق جيل إبداعي لا يوقفه شيء."
+        ];
+
+        let currentQuoteIndex = 0;
+
+        // Load State from LocalStorage
+        let appTasks = JSON.parse(localStorage.getItem('mohammad_dashboard_tasks_q')) || defaultTasks;
+        let appPlaces = JSON.parse(localStorage.getItem('mohammad_dashboard_places_q')) || defaultPlaces;
+
+        // Map Category Colors to CSS Classes
+        function getCategoryStyles(color) {
+            switch(color) {
+                case 'indigo':
+                    return {
+                        bg: 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400',
+                        border: 'border-r-indigo-500',
+                        glow: 'hover:shadow-[0_0_20px_rgba(99,102,241,0.12)]'
+                    };
+                case 'purple':
+                    return {
+                        bg: 'bg-purple-500/10 border-purple-500/20 text-purple-400',
+                        border: 'border-r-purple-500',
+                        glow: 'hover:shadow-[0_0_20px_rgba(168,85,247,0.12)]'
+                    };
+                case 'cyber-blue':
+                    return {
+                        bg: 'bg-blue-500/10 border-blue-500/20 text-blue-400',
+                        border: 'border-r-blue-500',
+                        glow: 'hover:shadow-[0_0_20px_rgba(59,130,246,0.12)]'
+                    };
+                case 'neon-red':
+                    return {
+                        bg: 'bg-red-500/10 border-red-500/20 text-red-400',
+                        border: 'border-r-red-500',
+                        glow: 'hover:shadow-[0_0_20px_rgba(239,68,68,0.12)]'
+                    };
+                case 'emerald':
+                    return {
+                        bg: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400',
+                        border: 'border-r-emerald-500',
+                        glow: 'hover:shadow-[0_0_20px_rgba(16,185,129,0.12)]'
+                    };
+                case 'amber':
+                    return {
+                        bg: 'bg-amber-500/10 border-amber-500/20 text-amber-400',
+                        border: 'border-r-amber-500',
+                        glow: 'hover:shadow-[0_0_20px_rgba(245,158,11,0.12)]'
+                    };
+                case 'teal':
+                    return {
+                        bg: 'bg-teal-500/10 border-teal-500/20 text-teal-400',
+                        border: 'border-r-teal-500',
+                        glow: 'hover:shadow-[0_0_20px_rgba(13,148,136,0.12)]'
+                    };
+                case 'slate':
+                    return {
+                        bg: 'bg-slate-500/10 border-slate-500/20 text-slate-400',
+                        border: 'border-r-slate-500',
+                        glow: 'hover:shadow-[0_0_20px_rgba(100,116,139,0.12)]'
+                    };
+                default:
+                    return {
+                        bg: 'bg-slate-500/10 border-slate-500/20 text-slate-400',
+                        border: 'border-r-slate-500',
+                        glow: 'hover:shadow-[0_0_20px_rgba(255,255,255,0.05)]'
+                    };
+            }
+        }
+
+        // Render functions
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = '';
+
+            appTasks.forEach(task => {
+                const styles = getCategoryStyles(task.color);
+                const isCompleted = task.done;
+
+                const card = document.createElement('div');
+                card.className = `glass-card glass-card-hover rounded-2xl p-4 md:p-5 border-r-[5px] ${styles.border} ${styles.glow} ${isCompleted ? 'opacity-55' : ''} flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all duration-300`;
+                
+                card.innerHTML = `
+                    <div class="flex items-start gap-4 flex-1">
+                        <!-- Custom Checkbox -->
+                        <div class="pt-1 select-none">
+                            <div class="custom-checkbox ${isCompleted ? 'checkbox-checked' : ''}" onclick="toggleTask(${task.id})"></div>
+                        </div>
+
+                        <div class="space-y-1 flex-1 cursor-pointer" onclick="toggleTask(${task.id})">
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span class="text-[10px] font-bold text-slate-400 flex items-center gap-1">
+                                    <i class="fa-regular fa-clock text-[10px]"></i>
+                                    ${task.time}
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md text-[9px] font-extrabold tracking-wide uppercase ${styles.bg}">
+                                    ${task.category}
+                                </span>
+                                <span class="text-[9px] text-slate-500 font-bold bg-slate-900/60 px-2 py-0.5 rounded border border-slate-800/30">
+                                    ⏳ ${task.duration}
+                                </span>
+                            </div>
+                            <h3 class="text-sm md:text-base font-extrabold text-white flex items-center gap-2 transition-colors ${isCompleted ? 'line-through text-slate-500' : ''}">
+                                <i class="fa-solid ${task.icon} ${isCompleted ? 'text-slate-500' : 'text-blue-400'} text-xs shrink-0"></i>
+                                ${task.title}
+                            </h3>
+                            <p class="text-xs text-slate-400 leading-relaxed font-medium ${isCompleted ? 'text-slate-500' : ''}">
+                                ${task.desc}
+                            </p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            updateProgress();
+        }
+
+        function renderPlaces() {
+            const container = document.getElementById('places-container');
+            container.innerHTML = '';
+
+            appPlaces.forEach((place, index) => {
+                const isVisited = place.visited;
+
+                const card = document.createElement('div');
+                card.className = `p-3 rounded-xl border flex items-center justify-between gap-3 transition-all duration-300 ${
+                    isVisited 
+                    ? 'border-emerald-500/20 bg-emerald-950/5 shadow-[0_0_15px_rgba(16,185,129,0.03)] opacity-60' 
+                    : 'border-slate-800/80 bg-slate-900/30'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-1.5 h-1.5 rounded-full shrink-0 ${isVisited ? 'bg-emerald-500' : 'bg-slate-600'}"></span>
+                        <span class="text-xs md:text-sm font-bold text-slate-300 truncate ${isVisited ? 'line-through text-slate-500' : ''}">
+                            ${place.name}
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="togglePlace(${index})" class="text-[10px] font-bold px-2 py-1 rounded-lg transition-all border ${
+                            isVisited 
+                            ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400 hover:bg-emerald-500/20' 
+                            : 'bg-slate-800/60 border-slate-700/60 text-slate-300 hover:bg-slate-700'
+                        }">
+                            ${isVisited ? '✓ زرتها' : 'تمت الزيارة'}
+                        </button>
+                        <button onclick="deletePlace(${index})" class="text-slate-600 hover:text-red-400 p-1.5 rounded-lg hover:bg-red-500/5 transition-colors" title="حذف الوجهة">
+                            <i class="fa-solid fa-trash-can text-[10px]"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            updateProgress();
+        }
+
+        // Actions
+        function toggleTask(id) {
+            appTasks = appTasks.map(task => task.id === id ? { ...task, done: !task.done } : task);
+            saveData();
+            renderTimeline();
+        }
+
+        function resetDailyTasks() {
+            appTasks = appTasks.map(task => ({ ...task, done: false }));
+            saveData();
+            renderTimeline();
+        }
+
+        function togglePlace(index) {
+            appPlaces[index].visited = !appPlaces[index].visited;
+            saveData();
+            renderPlaces();
+        }
+
+        function handleAddNewPlace(event) {
+            event.preventDefault();
+            const input = document.getElementById('new-place-input');
+            const name = input.value.trim();
+            if (name) {
+                appPlaces.push({ name: name, visited: false });
+                input.value = '';
+                saveData();
+                renderPlaces();
+            }
+        }
+
+        function deletePlace(index) {
+            appPlaces.splice(index, 1);
+            saveData();
+            renderPlaces();
+        }
+
+        function loadNextQuote() {
+            currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+            const quoteEl = document.getElementById('motivational-quote');
+            quoteEl.style.opacity = '0';
+            setTimeout(() => {
+                quoteEl.textContent = quotes[currentQuoteIndex];
+                quoteEl.style.opacity = '1';
+            }, 300);
+        }
+
+        // Calculate progress & update UI widgets
+        function updateProgress() {
+            const totalTasks = appTasks.length;
+            const completedTasks = appTasks.filter(task => task.done).length;
+            const remainingTasks = totalTasks - completedTasks;
+
+            const totalPlaces = appPlaces.length;
+            const visitedPlaces = appPlaces.filter(p => p.visited).length;
+
+            const percentage = Math.round((completedTasks / totalTasks) * 100) || 0;
+
+            // Update Statistics
+            document.getElementById('stat-completed-tasks').textContent = completedTasks;
+            document.getElementById('stat-remaining-tasks').textContent = remainingTasks;
+            document.getElementById('stat-visited-places').textContent = visitedPlaces;
+            document.getElementById('stat-total-places').textContent = totalPlaces;
+            document.getElementById('stat-total-tasks-subtitle').textContent = `من أصل ${totalTasks}`;
+
+            // Progress Circular Bar
+            document.getElementById('progress-percentage').textContent = `${percentage}%`;
+            const circle = document.getElementById('radial-progress-bar');
+            const circumference = 2 * Math.PI * 48; // r=48
+            const offset = circumference - (percentage / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+
+            // Badges & Greetings
+            const badge = document.getElementById('motivational-badge');
+            if (percentage === 0) {
+                badge.textContent = "🚀 جاهز للانطلاق";
+                badge.className = "text-base font-extrabold text-blue-400";
+            } else if (percentage < 30) {
+                badge.textContent = "🔥 بداية قوية";
+                badge.className = "text-base font-extrabold text-indigo-400";
+            } else if (percentage < 60) {
+                badge.textContent = "💪 أداء رائع";
+                badge.className = "text-base font-extrabold text-purple-400";
+            } else if (percentage < 100) {
+                badge.textContent = "👑 تقترب من القمة";
+                badge.className = "text-base font-extrabold text-amber-400";
+            } else {
+                badge.textContent = "🏆 تم إنجاز اليوم بالكامل";
+                badge.className = "text-base font-extrabold text-emerald-400";
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('mohammad_dashboard_tasks_q', JSON.stringify(appTasks));
+            localStorage.setItem('mohammad_dashboard_places_q', JSON.stringify(appPlaces));
+        }
+
+        window.onload = function() {
+            renderTimeline();
+            renderPlaces();
+            document.getElementById('motivational-quote').textContent = quotes[0];
+        }
+    </script>
+</body>
+</html>
